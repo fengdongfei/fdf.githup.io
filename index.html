@@ -1,3 +1,434 @@
-<html>
-hello word
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>共享Apple ID使用指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-size: 18px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .warning-section {
+            background: white;
+            color: #ff0000;
+            padding: 30px;
+            text-align: center;
+            border: 3px solid #ff0000;
+        }
+        
+        .warning-icon {
+            font-size: 56px;
+            margin-bottom: 15px;
+            color: #ff0000;
+        }
+        
+        .warning-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ff0000;
+        }
+        
+        .warning-text {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #ff0000;
+            font-weight: 600;
+        }
+        
+        .countdown {
+            font-size: 56px;
+            font-weight: 700;
+            margin: 20px 0;
+            color: #2ecc71;
+            height: 60px;
+        }
+        
+        .content-section {
+            padding: 30px;
+            display: none;
+        }
+        
+        .confirm-btn {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 28px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            opacity: 0.5;
+            pointer-events: none;
+            box-shadow: 0 4px 8px rgba(255, 0, 0, 0.3);
+        }
+        
+        .confirm-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .confirm-btn:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 0, 0, 0.4);
+        }
+        
+        .section-title {
+            font-size: 26px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .warning-list {
+            background: #fff8e1;
+            border-left: 4px solid #ffa000;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .warning-list h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .warning-list ul {
+            padding-left: 20px;
+        }
+        
+        .warning-list li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+            font-size: 18px;
+        }
+        
+        .links-section {
+            margin-bottom: 25px;
+        }
+        
+        .links-section h3 {
+            margin-bottom: 15px;
+            color: #ff0000;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .link-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .link-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            border-color: #3498db;
+        }
+        
+        .link-number {
+            background: #3498db;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .link-url {
+            color: #2980b9;
+            word-break: break-all;
+            flex: 1;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .link-item:hover .link-url {
+            color: #1a5276;
+            text-decoration: underline;
+        }
+        
+        .tutorial-steps {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .tutorial-steps h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .tutorial-steps ol {
+            padding-left: 20px;
+        }
+        
+        .tutorial-steps li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+        
+        .tutorial-steps strong {
+            color: #e74c3c;
+        }
+        
+        .tutorial-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+            justify-content: center;
+        }
+        
+        .tutorial-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .tutorial-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .contact-info {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px 20px;
+            border-radius: 0 4px 4px 0;
+            margin-top: 20px;
+        }
+        
+        .contact-info h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .contact-info p {
+            font-size: 18px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .container {
+                border-radius: 8px;
+            }
+            
+            .warning-section, .content-section {
+                padding: 20px;
+            }
+            
+            .countdown {
+                font-size: 42px;
+            }
+            
+            .confirm-btn {
+                font-size: 22px;
+                padding: 12px 24px;
+            }
+            
+            .link-item {
+                padding: 12px;
+            }
+            
+            .link-number {
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="warning-section" id="warningSection">
+            <div class="warning-icon">⚠️</div>
+            <h1 class="warning-title">重要警告</h1>
+            <p class="warning-text">请仔细阅读以下警告内容，倒计时结束后点击"我知道了"按钮查看详细使用指南</p>
+            <div class="warning-text">
+                <strong>严格禁止登录设备的"设置"和iCloud，只能登录App Store！</strong><br>
+                否则可能导致手机变"板砖"，后果自负！
+            </div>
+            <div class="countdown" id="countdown">3</div>
+            <button class="confirm-btn" id="confirmBtn" disabled>我知道了</button>
+        </div>
+        
+        <div class="content-section" id="contentSection">
+            <h2 class="section-title">共享Apple ID使用指南</h2>
+            
+            <div class="links-section">
+                <h3>🔗 帐密提取链接（自提）</h3>
+                <div class="link-item" onclick="window.open('https://ios123.xyz/', '_blank')">
+                    <div class="link-number">1</div>
+                    <div class="link-url">https://ios123.xyz/</div>
+                </div>
+                <div class="link-item" onclick="window.open('https://admin.ios789.xyz/h/apple', '_blank')">
+                    <div class="link-number">2</div>
+                    <div class="link-url">https://admin.ios789.xyz/h/apple</div>
+                </div>
+                <div class="link-item" onclick="window.open('https://www.woko.pro/h/502/welTA?password=6688', '_blank')">
+                    <div class="link-number">3</div>
+                    <div class="link-url">https://www.woko.pro/h/502/welTA?password=6688</div>
+                </div>
+                <p><em>提示：如有密码问题或其他问题，先换一个链接试试，不行再联系卖家。</em></p>
+            </div>
+            
+            <div class="tutorial-steps">
+                <h3>📱 使用步骤说明</h3>
+                <ol>
+                    <li>在iPhone 或iPad 主屏幕上找到<strong>「App Store」</strong>软件打开，点击右上角<strong>「头像图标」</strong>，下滑到底部，点击<strong>「退出登录」</strong>现有账号。</li>
+                    <li>输入购买收到的账号，点击<strong>「登录」</strong>。如果出现<strong>「Apple ID 安全」</strong>提示，点击下方的<strong>「其他选项」</strong>，点击<strong>「不升级」</strong>继续登录。</li>
+                </ol>
+            </div>
+            
+            <div class="tutorial-images">
+                <img src="tutorial1.jpg" alt="步骤1图示：App Store登录界面" class="tutorial-image">
+                <img src="tutorial2.jpg" alt="步骤2图示：账号登录界面" class="tutorial-image">
+                <img src="tutorial3.jpg" alt="步骤3图示：安全验证界面" class="tutorial-image">
+            </div>
+            
+            <div class="warning-list">
+                <h3>⚠️ 核心警告与要求</h3>
+                <ul>
+                    <li><strong>首要警告</strong>：严格禁止登录设备的"设置"和iCloud，只能登录App Store。否则可能导致手机变"板砖"，后果自负。</li>
+                    <li><strong>首要操作</strong>：使用前必须先看登录教程。下载完应用后，要立刻退出账号。</li>
+                    <li><strong>售后联系</strong>：遇到问题优先联系客服QQ：2855225025 或 757094364。</li>
+                </ul>
+            </div>
+            
+            <div class="warning-list">
+                <h3>📱 使用指南</h3>
+                <ul>
+                    <li>选择"刷新时间最近"的账号。</li>
+                    <li>每个账号大约只能使用<strong>20分钟左右</strong>，是临时性的。</li>
+                    <li>用完退出，下次需要时再重新登录。</li>
+                    <li><strong>绝对禁止</strong>：不可用这些账号绑定自己的手机号。</li>
+                    <li>禁止登录设置！禁止登录设置！只能商店登录！切记！锁机自负已提示！</li>
+                </ul>
+            </div>
+            
+            <div class="warning-list">
+                <h3>❓ 常见问题处理</h3>
+                <ul>
+                    <li><strong>更新失败</strong>：如果遇到无法更新的问题，解决方案是：删除原先下载的软件，然后重新下载。</li>
+                    <li><strong>账号记忆</strong>：如果能自己记住账号信息，可以保证后续还能登录。</li>
+                </ul>
+            </div>
+            
+            <div class="contact-info">
+                <h3>📞 联系方式</h3>
+                <p>有问题或其他需求请联系QQ：<strong>2855225025</strong> 或 <strong>757094364</strong></p>
+                <a href="javascript:void(0)" class="btn" onclick="resetPage()">重新查看警告</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let countdownValue = 3;
+        const countdownElement = document.getElementById('countdown');
+        const warningSection = document.getElementById('warningSection');
+        const contentSection = document.getElementById('contentSection');
+        const confirmBtn = document.getElementById('confirmBtn');
+        
+        function startCountdown() {
+            const countdownInterval = setInterval(() => {
+                countdownValue--;
+                
+                if (countdownValue > 0) {
+                    countdownElement.textContent = countdownValue;
+                } else {
+                    clearInterval(countdownInterval);
+                    countdownElement.textContent = "";
+                    confirmBtn.disabled = false;
+                    confirmBtn.classList.add('active');
+                }
+            }, 1000);
+        }
+        
+        confirmBtn.addEventListener('click', function() {
+            warningSection.style.display = 'none';
+            contentSection.style.display = 'block';
+        });
+        
+        function resetPage() {
+            countdownValue = 3;
+            countdownElement.textContent = countdownValue;
+            contentSection.style.display = 'none';
+            warningSection.style.display = 'block';
+            confirmBtn.disabled = true;
+            confirmBtn.classList.remove('active');
+            startCountdown();
+        }
+        
+        window.onload = startCountdown;
+    </script>
+</body>
 </html>
